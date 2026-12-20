@@ -1,0 +1,87 @@
+/* ---------- Theme tokens ---------- */
+:root,
+[data-theme="honey"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #1d1915;
+  --soft: #5d554c;
+  --card: #f7f3ec;
+  --line: #e8e1d5;
+  --primary: #ffc83d;
+  --primary-ink: #1d1915;
+  --accent: #ff7a59;
+  --accent-2: #e3d6ff;
+  --strong: #1d1915;
+  --on-strong: #fbf5ea;
+  --btn: #1d1915;
+  --on-btn: #ffffff;
+  --tint-ber: #ffe3d6;
+  --tint-mustard: #fff1c2;
+  --tint-mixed: #e3d6ff;
+}
+
+[data-theme="bloom"] {
+  color-scheme: light;
+  --bg: #fff8fb;
+  --ink: #2a0f1c;
+  --soft: #6e4a5a;
+  --card: #ffeef5;
+  --line: #f5d6e3;
+  --primary: #ffa7cf;
+  --primary-ink: #2a0f1c;
+  --accent: #ffd23f;
+  --accent-2: #c9f0dd;
+  --strong: #2a0f1c;
+  --on-strong: #fff3f8;
+  --btn: #2a0f1c;
+  --on-btn: #ffffff;
+  --tint-ber: #ffd9e8;
+  --tint-mustard: #fff0b8;
+  --tint-mixed: #e6dcff;
+}
+
+[data-theme="midnight"] {
+  color-scheme: dark;
+  --bg: #0e0d0c;
+  --ink: #f6efe3;
+  --soft: #b9b0a3;
+  --card: #1a1816;
+  --line: #2a2723;
+  --primary: #f2b632;
+  --primary-ink: #1a1408;
+  --accent: #ff8a6c;
+  --accent-2: #b4a7ff;
+  --strong: #1a1816;
+  --on-strong: #f6efe3;
+  --btn: #f6efe3;
+  --on-btn: #0e0d0c;
+  --tint-ber: #2e1d17;
+  --tint-mustard: #2c2410;
+  --tint-mixed: #221d38;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 var(--font-sans), system-ui, sans-serif;
+  overflow-x: clip;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: var(--font-head), "Arial Black", sans-serif; font-weight: 700; line-height: 1.05; margin: 0 0 0.45em; letter-spacing: -0.01em; }
+h1 { font-size: clamp(36px, 5vw, 64px); font-weight: 800; letter-spacing: -0.03em; }
+h2 { font-size: clamp(30px, 3.8vw, 48px); letter-spacing: -0.02em; }
+h3 { font-size: 20px; }
+p { margin: 0 0 1em; max-width: 60ch; }
+.lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--soft); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
