@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: siteConfig.name,
     description: siteConfig.description,
-    images: ["/images/hero.jpg"],
+    images: [`${siteConfig.url}/images/hero.jpg`],
     type: "website",
   },
 };

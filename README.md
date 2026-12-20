@@ -47,9 +47,9 @@ src/
 Principles followed:
 
 - **Separation of concerns.** Routes compose features; features own their UI and logic; content lives in `src/data`, not in components.
-- **Server first.** Pages and sections are React Server Components. Only interactive pieces (`"use client"`) ship JavaScript: header menu, theme switcher, size pickers and the order form.
+- **Server first.** Pages and sections are React Server Components, prerendered to static HTML. Only interactive pieces (`"use client"`) ship JavaScript: header menu, theme switcher, size pickers and the order form.
 - **Single source of truth.** Products are defined once in `src/data/products.ts` and drive the shop grid, detail pages, order form options, footer links and sitemap.
-- **Dependency inversion for orders.** The order form calls a server action, which validates input and hands it to an `OrderService` interface (`src/features/order/order-service.ts`). Swap in email, WhatsApp, a sheet or a shop platform there without touching the UI.
+- **Dependency inversion for orders.** The order form validates input and hands it to an `OrderService` interface (`src/features/order/order-service.ts`). Swap in email, WhatsApp, a sheet or a shop platform there without touching the UI.
 - **Design tokens.** All colour comes from theme variables, so themes are pure configuration.
 - **Accessible by default.** Native radios for sizes, labelled controls, visible focus, `aria-live` status messages and reduced-motion support.
 - **Static and SEO-ready.** Product pages are statically generated with per-page metadata, plus `sitemap.xml` and `robots.txt`.
@@ -60,6 +60,19 @@ Principles followed:
 - **Add prices** to `src/data/products.ts` (and show them in `ProductCard`) once they're decided.
 - **Product images.** `public/images/ber.jpg`, `mustard.jpg` and `mixed.jpg` are AI-generated, low-resolution placeholders. Replace them with real photos of each jar (square, 1200 px or larger).
 
-## Deploying
+## Deploying (GitHub Pages)
 
-Works out of the box on Vercel (import the repo). Any Node host that runs `npm run build && npm start` also works.
+The site is a static export (`output: "export"`), so it can be hosted for free on GitHub Pages.
+
+`.github/workflows/deploy-pages.yml` builds and deploys automatically on every push to `main`. It sets the base path and site URL from the Pages configuration.
+
+One-time setup in the repository's **Settings → Pages**: set **Source** to **GitHub Actions**. On GitHub's free plan, Pages only works for public repositories.
+
+To preview the static build locally:
+
+```bash
+npm run build      # outputs to ./out
+npx serve out
+```
+
+Because the site is static, the order form runs in the browser. Plug a form service or email API into `src/features/order/order-service.ts`.
