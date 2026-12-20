@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { JAR_SIZES, products } from "@/data/products";
 import type { JarSize } from "@/types/product";
 import { cn } from "@/lib/cn";
-import { submitOrder, type OrderFormState } from "./actions";
+import { submitOrder, type OrderFormState } from "./submit-order";
 import { useOrder } from "./OrderContext";
 import { NOTIFY_ONLY } from "./validation";
 import s from "./order.module.css";
