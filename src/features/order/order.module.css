@@ -1,0 +1,18 @@
+.form {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
+  padding: clamp(20px, 3vw, 34px); border-radius: 32px;
+  background: var(--bg); color: var(--ink); box-shadow: 0 24px 48px rgb(0 0 0 / 0.16);
+}
+.field { display: grid; gap: 6px; font-weight: 700; font-size: 15px; align-content: start; }
+.wide { grid-column: 1 / -1; }
+.field input, .field select, .field textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; border: 2px solid transparent; border-radius: 16px;
+  font: 16px var(--font-sans); color: var(--ink); background: var(--card);
+}
+.field textarea { min-height: 110px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--ink); }
+.field [aria-invalid="true"] { border-color: var(--accent); }
+.error { font-weight: 500; font-size: 14px; color: var(--accent); }
+.status { grid-column: 1 / -1; margin: 0; font-weight: 700; }
+.form button { grid-column: 1 / -1; }
+@media (max-width: 480px) { .form { grid-template-columns: 1fr; } }
